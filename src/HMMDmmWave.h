@@ -1,9 +1,9 @@
 #pragma once
 
 ///////////////////////////////////////////////////////////////////////////////
-// Arduino Library for WaveShare HMMD mmWave Sensor 
-// 24GHz Human Micro-Motion detector
-// Copyright (C) https://muman.ch + https://github.com/github, 2026.11.19
+// Arduino Library for WaveShare HMMD mmWave Sensor and Hi-Link HLK-LD2420 
+// 24GHz Human Micro-Motion sensor
+// Copyright (C) https://muman.ch + https://github.com/github, 2026.12.05
 // If you re-use this software, please include the above copyright notice
 // Released under the terms of the BSD-3-Clause-License
 // https://github.com/mumanchu/HMMDmmWave
@@ -92,7 +92,7 @@ public:
 		TargetActiveFrames = 2,
 		TargetInactiveFrames = 3,
 		UnoccupiedDelay = 4,
-		// Float values are stored in integer log format,
+		// Float values (decibels) are stored as integer energy values,
 		// see logToFloat() and floatToLog()
 		TriggerThreshold = 0x10,	// 16 x 32-bit integer log values, 0x10 .. 0x1F
 		HoldThreshold = 0x20		// 16 x 32-bit integer log values, 0x20 .. 0x3F
@@ -101,8 +101,8 @@ public:
 	bool writeParameter(Param param, ulong data);
 
 	// The TriggerThreshold and HoldThreshold parameters are floating point 
-	// values, but are stored in an "integer log" format, so they must be 
-	// converted to/from this format with these methods
+	// values (decibels), but are stored as 32-bit energy values, so they must
+	// be converted to/from this format with these methods
 	float logToFloat(ulong data) { return data == 0 ? 0.0f : log10f((float)data) * 10.0f; }
 	ulong floatToLog(float f)    { return (ulong)(powf(10.0f, f / 10.0f) + 0.5f); }
 
