@@ -1,6 +1,7 @@
 ///////////////////////////////////////////////////////////////////////////////
-// Example Sketch for Arduino Library for WaveShare HMMD mmWave Sensor 
-// Copyright (C) https://muman.ch + https://github.com/github, 2026.11.18
+// Example Sketch for Arduino Library for WaveShare HMMD and 
+// Hi-Link HLK-LD2420 mmWave Sensor 
+// Copyright (C) https://muman.ch + https://github.com/github, 2026.12.05
 // If you re-use this software, please include the above copyright notice
 // Released under the terms of the BSD-3-Clause-License
 
