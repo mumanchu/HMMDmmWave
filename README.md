@@ -1,23 +1,24 @@
-﻿# Arduino library for WaveShare HMMD 24GHz mmWave Sensor (LD2420)
+﻿# Arduino library for WaveShare HMMD and HLK-LD2420 24GHz mmWave Sensor
 
-This 3.3V WaveShare HMMD module looks exactly the same as HLK-LD2410x mmWave modules, but it has a yet another slightly different protocol. You cannot use the LD2410 libraries with this module.
+This 3.3V WaveShare HMMD module (as marketed by Hi-Link as HLK-LD2420) looks exactly the same as the LD2410x mmWave modules, but it has a yet another slightly different protocol. The LD2410x libraries will not work with the LD2420.
 
 <img height="300" alt="LD2410 Boards" src="images/waveshare-hmmd-mmwave-board.jpg" />
 
 The WaveShare Wiki describes everything, including a nice Windows application for configuration (ICLM_XenD101MM01_HP02Tool.exe), which was written by the S3KM1110 mmWave chip manufacturer, ICLEGEND. \
 https://www.waveshare.com/wiki/HMMD_mmWave_Sensor
 
-I found just one github library for this WaveShare module, and I had some problems with it, so I wrote my own.
+I found just one github library for this Waveshare (LD2420) module, and I had some problems with it, so I wrote my own.
 
 
 > [!TIP]
-> In fact, there is no need to use this library for configuring the HMMD module, just use the WaveShare Windows application! Use this library only if you don't have a USB-to-TTL adapter, or for polling the radar reports, or just for experimentation.
+> In fact, there is no need to use this library for configuring this module, just use the WaveShare Windows application! Use this library only if you don't have a USB-to-TTL adapter, or for polling the radar reports, or just for experimentation.
 
 > [!CAUTION]
 > If you use their Windows application, _always_ use the WaveShare USB-to-TTL adapter because this provides the necessary 3.3V for the sensor board. THE BOARD WILL NOT RUN ON 5V! \
 > Most other USB-to-TTL adapters provide VCC at 5V, directly from the USB power, even if they are the 3.3V versions! \
 > **BANG!!** \
 > I made an adapter with a 3.3V regulator to provide the 3.3V for the WaveShare board.
+
 
 
 ## Installing the Library
@@ -80,7 +81,7 @@ public:
         TargetActiveFrames = 2,
         TargetInactiveFrames = 3,
         UnoccupiedDelay = 4,
-        // Float values are stored in integer log format,
+        // Float values (decibels) are stored as integer energy values,
         // see logToFloat() and floatToLog()
         TriggerThreshold = 0x10,    // 16 x 32-bit integer log values, 0x10 .. 0x1F
         HoldThreshold = 0x20        // 16 x 32-bit integer log values, 0x20 .. 0x3F
@@ -89,8 +90,8 @@ public:
     bool writeParameter(Param param, ulong data);
 
     // The TriggerThreshold and HoldThreshold parameters are floating point 
-    // values, but are stored in an "integer log" format, so they must be 
-    // converted to/from this format with these methods
+    // values (decibels), but are stored as 32-bit energy values, so they must
+    // be converted to/from this format with these methods
     float logToFloat(ulong data) { return data == 0 ? 0.0f : log10f((float)data) * 10.0f; }
     ulong floatToLog(float f)    { return (ulong)(powf(10.0f, f / 10.0f) + 0.5f); }
 
@@ -126,12 +127,14 @@ https://www.waveshare.com/wiki/HMMD_mmWave_Sensor
 
 **Other _mumanchu_ mmWave Sensor Libraries**
 
-For LD2410C and LD2410B 24GHz mmWave Sensors \
+For HLK-LD2410C and HLK-LD2410B 24GHz mmWave Sensors \
 https://github.com/mumanchu/LD2410mmWave
 
 For Seeed Studio MR24HPC1 25GHz mmWave Sensor \
 https://github.com/mumanchu/MR24HPC1mmWave
 
+For the HLK-LD2410S \
+https://github.com/mumanchu/LD2410SmmWave
 
 
 ## Revision History
