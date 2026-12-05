@@ -1,6 +1,6 @@
 ﻿# Arduino library for WaveShare HMMD and HLK-LD2420 24GHz mmWave Sensor
 
-This 3.3V WaveShare HMMD module (as marketed by Hi-Link as HLK-LD2420) looks exactly the same as the LD2410x mmWave modules, but it has a yet another slightly different protocol. The LD2410x libraries will not work with the LD2420.
+This 3.3V WaveShare HMMD module (also marketed by Hi-Link as HLK-LD2420) looks exactly the same as the LD2410x mmWave modules, but it has a yet another slightly different protocol. The LD2410x libraries will not work with the LD2420.
 
 <img height="300" alt="LD2410 Boards" src="images/waveshare-hmmd-mmwave-board.jpg" />
 
