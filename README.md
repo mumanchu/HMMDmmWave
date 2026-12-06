@@ -1,6 +1,6 @@
 ﻿# Arduino Library for WaveShare HMMD and HLK-LD2420 24GHz mmWave Sensor
 
-This 3.3V WaveShare HMMD module (also marketed by Hi-Link as HLK-LD2420) looks exactly the same as the LD2410x mmWave modules, but it has a yet another slightly different protocol. The LD2410x libraries will not work with the LD2420.
+This 3.3V WaveShare HMMD module (actually a Hi-Link HLK-LD2420) looks exactly the same as the other LD2410x mmWave modules, but it has a slightly different communications protocol. The LD2410x libraries will not work with the LD2420.
 
 <img height="300" alt="LD2420 Boards" src="images/ld2420-boards.jpg" />
 
@@ -11,13 +11,13 @@ I found just one github library for this Waveshare (LD2420) module, and I had so
 
 
 > [!TIP]
-> In fact, there is no need to use this library for configuring this module, just use the WaveShare Windows application! Use this library only if you don't have a USB-to-TTL adapter, or for polling the radar reports, or just for experimentation.
+> In fact, there is no need to use this library for configuring the module, just use the WaveShare Windows application. Use this library only if you don't have a USB-to-TTL adapter, or for polling the radar reports, or just for experimentation.
 
 > [!CAUTION]
-> If you use their Windows application, _always_ use the WaveShare USB-to-TTL adapter because this provides the necessary 3.3V for the sensor board. THE BOARD WILL NOT RUN ON 5V! \
+> If you use the Waveshare Windows application, _always_ use the WaveShare USB-to-TTL adapter because this provides the necessary 3.3V for the sensor board. THE BOARD WILL NOT RUN ON 5V! \
 > Most other USB-to-TTL adapters provide VCC at 5V, directly from the USB power, even if they are the 3.3V versions! \
 > **BANG!!** \
-> I made an adapter with a 3.3V regulator to provide the 3.3V for the WaveShare board.
+> I made a suitable USB-TTL adapter from an FTDI TTL-232R-3V3 with a 3.3V regulator to provide the 3.3V for the WaveShare board.
 
 
 
